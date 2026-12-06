@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Salon de Coiffure — Grille Complète des Tarifs · −50% Ouverture</title>
+  <meta name="description" content="Grille tarifaire complète du salon Maria : coiffure femme, mariée, homme, maquillage et soins. Offre d'ouverture −50% valable 24 heures." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f6f5;
+      --ink: #101010;
+      --muted: #6b6b6b;
+      --line: #e7e7e5;
+      --accent: #b2362a;
+      --accent-soft: #e08777;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    img { max-width: 100%; }
+
+    /* ---------- Bandeau défilant ---------- */
+    .ribbon {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ribbon-track {
+      display: inline-block;
+      padding: 8px 0;
+      animation: marquee 26s linear infinite;
+    }
+
+    .ribbon-track span { padding: 0 26px; }
+    .ribbon-track b { color: var(--accent-soft); font-weight: 700; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---------- Barre supérieure ---------- */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: saturate(180%) blur(6px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: #ffffff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .brand-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      border: 1px solid var(--ink);
+      font-family: inherit;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn-outline { background: #ffffff; color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Rubans de section ---------- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--accent); }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .section-head .sub { color: var(--muted); font-size: 0.9rem; max-width: 44ch; }
+
+    /* ---------- Bandeau promo (compact) ---------- */
+    .pricing { padding: 28px 0 56px; }
+
+    .promo-band {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 18px 22px 16px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-band::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -30%;
+      width: 34%;
+      height: 180%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: rotate(18deg);
+      animation: sheen 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sheen {
+      0%, 60% { left: -30%; }
+      100% { left: 130%; }
+    }
+
+    .pb-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .pb-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+
+    .pb-50 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      line-height: 0.82;
+      font-size: clamp(2.8rem, 6vw, 3.7rem);
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      transform-origin: left center;
+      animation: breathe 3.4s ease-in-out infinite;
+    }
+
+    .pb-50 .pct { font-size: 0.4em; vertical-align: super; margin-left: 2px; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .pb-txt strong { display: block; font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .pb-txt .pb-sub { font-size: 0.82rem; color: #c9c9c9; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .promo-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e9e9e9;
+    }
+
+    .promo-live .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #57d38a;
+      box-shadow: 0 0 0 0 rgba(87, 211, 138, 0.7);
+      animation: pulse-dot 1.8s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(87, 211, 138, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(87, 211, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(87, 211, 138, 0); }
+    }
+
+    .pb-time { text-align: right; }
+
+    .pb-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c9c9c9;
+      margin-bottom: 7px;
+    }
+
+    .clock { display: flex; gap: 6px; justify-content: flex-end; }
+
+    .unit {
+      min-width: 54px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 4px 5px;
+      text-align: center;
+    }
+
+    .unit b {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .unit i {
+      font-style: normal;
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #b8b8b8;
+    }
+
+    .unit.tick b { animation: tick 0.5s ease; }
+
+    @keyframes tick {
+      0% { transform: translateY(-4px); opacity: 0.4; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .bar {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--accent-soft);
+      transition: width 1s linear;
+    }
+
+    /* ---------- Barre d'outils tarifs ---------- */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+
+    .search-box { flex: 1 1 240px; max-width: 360px; }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-box input:focus { border-color: var(--accent); background: #ffffff; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--ink); }
+    .tab-btn.active { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+    /* ---------- Blocs de tarifs ---------- */
+    .cat-block {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 22px;
+      background: #ffffff;
+    }
+
+    .cat-block-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cat-block-head img {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+
+    .cat-block-head .h-text { flex: 1; min-width: 0; }
+
+    .cat-block-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-block-head .h-sub { font-size: 0.78rem; color: var(--muted); display: none;}
+
+    .badge-50 {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .price-list { list-style: none; }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--line);
+      animation: rowIn 0.5s ease both;
+    }
+
+    .price-list .price-row:last-child { border-bottom: none; }
+    .price-row:hover { background: var(--surface); }
+
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .pr-main { min-width: 0; }
+    .pr-name { font-weight: 600; font-size: 0.95rem; }
+
+    .pr-note {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: #fbf1ef;
+      border: 1px solid #f0d8d3;
+      border-radius: 999px;
+    }
+
+    .pr-price { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; flex: 0 0 auto; }
+
+    .pr-old { color: var(--muted); font-size: 0.88rem; position: relative; }
+
+    .pr-old::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 52%;
+      height: 1.5px;
+      background: var(--accent);
+      transform: rotate(-8deg);
+    }
+
+    .pr-new {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* ---------- Prestations par type ---------- */
+    .cats { padding: 44px 0 8px; border-top: 1px solid var(--line); }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+
+    .cat-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffff;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -20px rgba(16, 16, 16, 0.5);
+    }
+
+    .cat-thumb { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); }
+
+    .cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .cat-card:hover .cat-thumb img { transform: scale(1.06); }
+
+    .cat-thumb .mini-50 {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-body { padding: 12px 14px 14px; }
+
+    .cat-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; margin-bottom: 3px; }
+    .cat-count { font-size: 0.74rem; color: var(--muted); }
+    .cat-from { margin-top: 8px; font-size: 0.78rem; color: var(--ink); }
+    .cat-from b { color: var(--accent); }
+
+    /* ---------- Pied de page ---------- */
+    footer { border-top: 2px solid var(--ink); background: var(--surface); padding: 36px 0; margin-top: 48px; }
+
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+
+    .footer-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .footer-slogan { color: var(--accent); font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; margin-bottom: 14px; }
+
+    .footer-list { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; }
+    .footer-list strong { color: var(--muted); font-weight: 600; display: inline-block; min-width: 92px; }
+    .footer-list a { color: inherit; text-decoration: none; }
+
+    .footer-cta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .footer-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+    /* ---------- Apparition au défilement ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .topbar-actions .btn-outline { display: none; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .pb-main { align-items: flex-start; }
+      .pb-time { text-align: left; }
+      .clock { justify-content: flex-start; }
+      .pr-price { gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      .ribbon, .topbar, .toolbar, .cats, .footer-cta .btn { display: none !important; }
+      body { background: #ffffff; }
+      .cat-block { border-color: #000; }
+      .promo-band { background: #ffffff; color: #000; border: 1px solid #000; }
+      .pb-50, .promo-live, .unit b { color: #000 !important; }
+      .unit, .bar { border-color: #000; background: none; }
+      .pb-txt strong { color: #000; }
+      .pb-txt .pb-sub { color: #000; }
+      .pb-label { color: #000; }
+      .unit i { color: #333; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bandeau défilant -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span><b>−50%</b> Ouverture — toutes les prestations</span>
+      <span>Valable <b>24 h</b> seulement</span>
+      <span>Coiffure · Mariée · Maquillage · Soins</span>
+      <span><b>−50%</b> Ouverture — toutes les prestations</span>
+      <span>Valable <b>24 h</b> seulement</span>
+      <span>Coiffure · Mariée · Maquillage · Soins</span>
+    </div>
+  </div>
+
+  <!-- Barre supérieure -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">M</span>
+        <span>
+          <span class="brand-title">Maria</span><br />
+          <span class="brand-sub">Salon de Coiffure</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <a href="tel:+243991157648" class="btn btn-outline">Contact Nous </a>
+        <a href="https://wa.me/243991157648?text=Bonjour%20Maria%20Salon%20de%20Coiffure%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn btn-primary">Réserver sur WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRILLE COMPLÈTE — premier contenu de la page -->
+  <main id="top" class="pricing">
+    <div class="container">
+
+      <!-- Bandeau offre d'ouverture -->
+      <div class="promo-band" role="status" aria-label="Offre d'ouverture moins 50 pour cent, valable 24 heures">
+        <div class="pb-main">
+          <div class="pb-left">
+            <span class="pb-50">−50<span class="pct">%</span></span>
+            <div class="pb-txt">
+              <strong>Offre d'ouverture — toutes les prestations</strong>
+              <span class="pb-sub">
+                <span class="promo-live"><span class="dot"></span> En cours</span>
+                <span>Prix d'ouverture valable 24 h, puis retour aux tarifs normaux.</span>
+              </span>
+            </div>
+          </div>
+          <div class="pb-time">
+            <span class="pb-label">Se termine dans</span>
+            <div class="clock" id="clock">
+              <span class="unit" id="u-h"><b id="cd-h">23</b><i>heures</i></span>
+              <span class="unit" id="u-m"><b id="cd-m">59</b><i>min</i></span>
+              <span class="unit" id="u-s"><b id="cd-s">59</b><i>sec</i></span>
+            </div>
+          </div>
+        </div>
+        <div class="bar"><span id="cd-bar"></span></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:8px;">Catalogue &amp; Grille tarifaire</span>
+          <h2>Tarifs</h2>
+        </div>
+        <!-- <p class="sub">Prix en dollars américains ($) — remise d'ouverture de 50 % appliquée.</p> -->
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Rechercher une prestation (ex. perruque, locs, mariée…)" aria-label="Rechercher une prestation" />
+        </div>
+        <div class="tabs" id="categoryTabs" role="tablist" aria-label="Catégories de prestations"></div>
+      </div>
+
+      <div id="priceWrap"></div>
+      <div id="emptyState" class="empty-state">Aucune prestation ne correspond à votre recherche.</div>
+
+    </div>
+  </main>
+
+  <!-- Prestations par type -->
+  <section class="cats">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:8px;">Par type de prestation</span>
+          <h2>Choisissez votre prestation</h2>
+        </div>
+        <p class="sub">Cliquez sur une carte pour afficher directement les tarifs correspondants ci-dessus.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-title">MARIA — Salon de Coiffure</div>
+        <div class="footer-slogan">« Votre beauté, notre priorité »</div>
+        <ul class="footer-list">
+          <li><strong>Adresse :</strong> N° 1 Avenue Loango, Quartier Kasa-Vubu, Commune de Bandalungwa</li>
+          <li><strong>Téléphone :</strong> <a href="tel:+243991157648">+243 991 157 648</a></li>
+          <li><strong>Devise :</strong> Tarifs exprimés en Dollars Américains ($)</li>
+        </ul>
+      </div>
+      <div class="footer-cta">
+        <a href="https://wa.me/243991157648?text=Bonjour%20Maria%20Salon%20de%20Coiffure%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous sur WhatsApp</a>
+        <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+        <p class="footer-note">Offre d'ouverture −50 % valable 24 heures. Tarifs ensuite susceptibles d'ajustement selon prestations complémentaires effectuées sur place.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Données ---------- */
+    const IMG = {
+      "Coiffure femme":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Elegant%20African%20woman%20with%20long%20braided%20hairstyle%20in%20a%20modern%20hair%20salon%2C%20professional%20beauty%20portrait%20photography%2C%20soft%20light&image_size=portrait_4_3",
+      "Coiffure mariée":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Beautiful%20African%20bride%20with%20elegant%20bridal%20updo%20and%20veil%2C%20wedding%20beauty%20portrait%2C%20professional%20photography%2C%20soft%20light&image_size=portrait_4_3",
+      "Maquillage":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Professional%20makeup%20artist%20applying%20elegant%20makeup%20to%20an%20African%20woman%2C%20close%20up%20beauty%20photography%2C%20soft%20studio%20light&image_size=portrait_4_3",
+      "Maquillage mariée":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Elegant%20African%20bride%20with%20soft%20glam%20bridal%20makeup%2C%20close%20up%20beauty%20portrait%2C%20wedding%20photography%2C%20soft%20light&image_size=portrait_4_3",
+      "Coiffure homme":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Barber%20giving%20a%20fresh%20fade%20haircut%20to%20an%20African%20man%20in%20a%20modern%20barbershop%2C%20professional%20photography%2C%20warm%20light&image_size=portrait_4_3",
+      "Soins":
+        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Manicure%20and%20nail%20care%20session%20in%20a%20modern%20salon%2C%20close%20up%20of%20hands%2C%20professional%20beauty%20photography%2C%20soft%20light&image_size=portrait_4_3"
+    };
+
+    const CATEGORIES = ["Coiffure femme", "Coiffure mariée", "Maquillage", "Maquillage mariée", "Coiffure homme", "Soins"];
+
+    const SERVICES = [
+      { category: "Coiffure femme", name: "Pose perruque", price: 20, note: "" },
+      { category: "Coiffure femme", name: "Pose Catalina", price: 15, note: "" },
+      { category: "Coiffure femme", name: "Tissage", price: 15, note: "" },
+      { category: "Coiffure femme", name: "Chignon Lace", price: 20, note: "" },
+      { category: "Coiffure femme", name: "Chignon simple", price: 10, note: "" },
+      { category: "Coiffure femme", name: "Bouclage", price: 10, note: "" },
+      { category: "Coiffure femme", name: "Lissage", price: 10, note: "" },
+      { category: "Coiffure femme", name: "Lavage cheveux", price: 5, note: "" },
+      { category: "Coiffure femme", name: "Twists", price: 25, note: "" },
+      { category: "Coiffure femme", name: "Nettoyage perruque", price: 10, note: "" },
+      { category: "Coiffure femme", name: "Mèche écaille", price: 25, note: "" },
+      { category: "Coiffure femme", name: "Mèche simple", price: 20, note: "" },
+      { category: "Coiffure femme", name: "Défrisage avec produit", price: 15, note: "" },
+      { category: "Coiffure femme", name: "Écaille", price: 20, note: "" },
+      { category: "Coiffure femme", name: "Tresse avec mèche", price: 25, note: "" },
+      { category: "Coiffure femme", name: "Locs tige", price: 2, note: "" },
+      { category: "Coiffure femme", name: "Retouche locs", price: 30, note: "" },
+      { category: "Coiffure femme", name: "Création locs cheveux naturels", price: 120, note: "" },
+
+      { category: "Coiffure mariée", name: "Coiffure civile", price: 70, note: "" },
+      { category: "Coiffure mariée", name: "Coiffure religieuse", price: 75, note: "+ 10 $ retouche soirée" },
+      { category: "Coiffure mariée", name: "Coiffure mariée", price: 70, note: "" },
+
+      { category: "Maquillage", name: "Jour", price: 15, note: "" },
+      { category: "Maquillage", name: "Soirée", price: 20, note: "" },
+      { category: "Maquillage", name: "Microshading", price: 25, note: "" },
+
+      { category: "Maquillage mariée", name: "Maquillage civil", price: 60, note: "" },
+      { category: "Maquillage mariée", name: "Maquillage religieux", price: 65, note: "" },
+      { category: "Maquillage mariée", name: "Maquillage mariée", price: 60, note: "+ retouche" },
+
+      { category: "Coiffure homme", name: "Coupe homme", price: 4, note: "" },
+
+      { category: "Soins", name: "Manucure", price: 10, note: "" },
+      { category: "Soins", name: "Pédicure", price: 10, note: "" },
+      { category: "Soins", name: "Extension cils", price: 6, note: "" }
+    ];
+
+    /* ---------- Utilitaires ---------- */
+    const money = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, "")) + " $";
+    const promo = (n) => n / 2;
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    /* ---------- Compte à rebours 24 h ---------- */
+    const PROMO_KEY = "maria_promo_deadline_v2";
+    const PROMO_MS = 24 * 60 * 60 * 1000;
+
+    function getDeadline() {
+      let d = parseInt(localStorage.getItem(PROMO_KEY) || "0", 10);
+      const now = Date.now();
+      if (!d || d - now <= 0) {
+        d = now + PROMO_MS;
+        localStorage.setItem(PROMO_KEY, String(d));
+      }
+      return d;
+    }
+
+    const deadline = getDeadline();
+    const elH = document.getElementById("cd-h");
+    const elM = document.getElementById("cd-m");
+    const elS = document.getElementById("cd-s");
+    const elBar = document.getElementById("cd-bar");
+    const unitS = document.getElementById("u-s");
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function tick() {
+      const left = Math.max(0, deadline - Date.now());
+      const totalSec = Math.floor(left / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      elH.textContent = pad(h);
+      elM.textContent = pad(m);
+      elS.textContent = pad(s);
+
+      elBar.style.width = Math.max(0, Math.min(100, (left / PROMO_MS) * 100)) + "%";
+
+      unitS.classList.remove("tick");
+      void unitS.offsetWidth;
+      unitS.classList.add("tick");
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+    /* ---------- Rendu des catégories (visuels) ---------- */
+    const catGrid = document.getElementById("catGrid");
+
+    CATEGORIES.forEach((cat) => {
+      const items = SERVICES.filter((s) => s.category === cat);
+      const from = Math.min(...items.map((i) => promo(i.price)));
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "cat-card reveal";
+      card.dataset.cat = cat;
+      card.innerHTML = `
+        <span class="cat-thumb">
+          <img src="${IMG[cat]}" alt="${cat}" loading="lazy" />
+          <span class="mini-50">−50%</span>
+        </span>
+        <span class="cat-body">
+          <span class="cat-name">${cat}</span>
+          <span class="cat-count">${items.length} prestation${items.length > 1 ? "s" : ""}</span>
+          <span class="cat-from">dès <b>${money(from)}</b></span>
+        </span>
+      `;
+      catGrid.appendChild(card);
+    });
+
+    /* ---------- Rendu des tarifs ---------- */
+    const tabsBox = document.getElementById("categoryTabs");
+    const searchInput = document.getElementById("searchInput");
+    const priceWrap = document.getElementById("priceWrap");
+    const emptyState = document.getElementById("emptyState");
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    function renderTabs() {
+      const total = SERVICES.length;
+      const defs = [{ key: "all", label: `Tous (${total})` }]
+        .concat(CATEGORIES.map((c) => ({ key: c, label: c })));
+      tabsBox.innerHTML = "";
+      defs.forEach((d) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (d.key === activeCategory ? " active" : "");
+        b.dataset.cat = d.key;
+        b.textContent = d.label;
+        tabsBox.appendChild(b);
+      });
+    }
+
+    function rowHTML(item, index) {
+      const note = item.note ? `<span class="pr-note">${item.note}</span>` : "";
+      return `
+        <li class="price-row" style="animation-delay:${index * 28}ms">
+          <div class="pr-main">
+            <span class="pr-name">${item.name}</span>${note}
+          </div>
+          <div class="pr-price">
+            <span class="pr-old">${money(item.price)}</span>
+            <span class="pr-new">${money(promo(item.price))}</span>
+          </div>
+        </li>
+      `;
+    }
+
+    function renderPrices() {
+      const q = normalizeText(searchQuery.trim());
+      priceWrap.innerHTML = "";
+      let visibleCount = 0;
+
+      CATEGORIES.forEach((cat) => {
+        if (activeCategory !== "all" && activeCategory !== cat) return;
+
+        const items = SERVICES.filter((s) => {
+          if (s.category !== cat) return false;
+          if (!q) return true;
+          return (
+            normalizeText(s.name).includes(q) ||
+            normalizeText(s.category).includes(q) ||
+            normalizeText(s.note).includes(q)
+          );
+        });
+
+        if (items.length === 0) return;
+        visibleCount += items.length;
+
+        const block = document.createElement("section");
+        block.className = "cat-block";
+        block.dataset.cat = cat;
+        block.innerHTML = `
+          <header class="cat-block-head">
+            <img src="${IMG[cat]}" alt="" loading="lazy" />
+            <div class="h-text">
+              <h3>${cat}</h3>
+              <div class="h-sub">${items.length} prestation${items.length > 1 ? "s" : ""}</div>
+            </div>
+            <span class="badge-50">−50%</span>
+          </header>
+          <ul class="price-list">
+            ${items.map(rowHTML).join("")}
+          </ul>
+        `;
+        priceWrap.appendChild(block);
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderPrices();
+    }
+
+    /* ---------- Interactions ---------- */
+    tabsBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      setCategory(btn.dataset.cat);
+    });
+
+    catGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".cat-card");
+      if (!card) return;
+      setCategory(card.dataset.cat);
+      document.querySelector(".pricing").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPrices();
+    });
+
+    /* ---------- Apparition au défilement ---------- */
+    let observer;
+    function observeReveals() {
+      const els = document.querySelectorAll(".reveal:not(.in)");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("in"));
+        return;
+      }
+      if (!observer) {
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      els.forEach((el) => observer.observe(el));
+    }
+
+    /* ---------- Init ---------- */
+    renderTabs();
+    renderPrices();
+    observeReveals();
+  </script>
+</body>
+</html>
