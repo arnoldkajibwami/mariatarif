@@ -82,17 +82,12 @@
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      height: 46px;
+      width: auto;
+      max-width: 150px;
       border-radius: var(--radius);
-      background: var(--ink);
-      color: #ffffff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 700;
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: contain;
+      display: block;
       flex: 0 0 auto;
     }
 
@@ -505,9 +500,19 @@
       box-shadow: 0 14px 30px -20px rgba(16, 16, 16, 0.5);
     }
 
-    .cat-thumb { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); }
+    .cat-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
 
-    .cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .cat-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.45s ease; }
     .cat-card:hover .cat-thumb img { transform: scale(1.06); }
 
     .cat-thumb .mini-50 {
@@ -526,8 +531,8 @@
     .cat-body { padding: 12px 14px 14px; }
 
     .cat-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; margin-bottom: 3px; }
-    .cat-count { font-size: 0.74rem; color: var(--muted); }
-    .cat-from { margin-top: 8px; font-size: 0.78rem; color: var(--ink); }
+    .cat-count { font-size: 0.74rem; color: var(--muted); display: none; }
+    .cat-from { margin-top: 8px; font-size: 0.78rem; display:none; color: var(--ink); }
     .cat-from b { color: var(--accent); }
 
     /* ---------- Pied de page ---------- */
@@ -600,7 +605,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark">M</span>
+        <img class="brand-mark" src="logo.jpg" alt="Maria Salon de Coiffure" />
         <span>
           <span class="brand-title">Maria</span><br />
           <span class="brand-sub">Salon de Coiffure</span>
@@ -699,19 +704,15 @@
 
   <script>
     /* ---------- Données ---------- */
+    const LOGO = "logo.jpg";
+
     const IMG = {
-      "Coiffure femme":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Elegant%20African%20woman%20with%20long%20braided%20hairstyle%20in%20a%20modern%20hair%20salon%2C%20professional%20beauty%20portrait%20photography%2C%20soft%20light&image_size=portrait_4_3",
-      "Coiffure mariée":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Beautiful%20African%20bride%20with%20elegant%20bridal%20updo%20and%20veil%2C%20wedding%20beauty%20portrait%2C%20professional%20photography%2C%20soft%20light&image_size=portrait_4_3",
-      "Maquillage":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Professional%20makeup%20artist%20applying%20elegant%20makeup%20to%20an%20African%20woman%2C%20close%20up%20beauty%20photography%2C%20soft%20studio%20light&image_size=portrait_4_3",
-      "Maquillage mariée":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Elegant%20African%20bride%20with%20soft%20glam%20bridal%20makeup%2C%20close%20up%20beauty%20portrait%2C%20wedding%20photography%2C%20soft%20light&image_size=portrait_4_3",
-      "Coiffure homme":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Barber%20giving%20a%20fresh%20fade%20haircut%20to%20an%20African%20man%20in%20a%20modern%20barbershop%2C%20professional%20photography%2C%20warm%20light&image_size=portrait_4_3",
-      "Soins":
-        "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Manicure%20and%20nail%20care%20session%20in%20a%20modern%20salon%2C%20close%20up%20of%20hands%2C%20professional%20beauty%20photography%2C%20soft%20light&image_size=portrait_4_3"
+      "Coiffure femme": LOGO,
+      "Coiffure mariée": LOGO,
+      "Maquillage": "f8b3ea72e5e240ef8481165a7b8285c1.jpg",
+      "Maquillage mariée": LOGO,
+      "Coiffure homme": LOGO,
+      "Soins": LOGO
     };
 
     const CATEGORIES = ["Coiffure femme", "Coiffure mariée", "Maquillage", "Maquillage mariée", "Coiffure homme", "Soins"];
@@ -895,7 +896,7 @@
         block.dataset.cat = cat;
         block.innerHTML = `
           <header class="cat-block-head">
-            <img src="${IMG[cat]}" alt="" loading="lazy" />
+            <img src="${LOGO}" alt="Maria Salon de Coiffure" loading="lazy" />
             <div class="h-text">
               <h3>${cat}</h3>
               <div class="h-sub">${items.length} prestation${items.length > 1 ? "s" : ""}</div>
