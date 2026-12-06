@@ -82,12 +82,17 @@
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 
     .brand-mark {
-      height: 46px;
-      width: auto;
-      max-width: 150px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius);
-      object-fit: contain;
-      display: block;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex: 0 0 auto;
     }
 
@@ -500,19 +505,9 @@
       box-shadow: 0 14px 30px -20px rgba(16, 16, 16, 0.5);
     }
 
-    .cat-thumb {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .cat-thumb { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface); }
 
-    .cat-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 0.45s ease; }
+    .cat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
     .cat-card:hover .cat-thumb img { transform: scale(1.06); }
 
     .cat-thumb .mini-50 {
@@ -531,8 +526,8 @@
     .cat-body { padding: 12px 14px 14px; }
 
     .cat-name { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; margin-bottom: 3px; }
-    .cat-count { font-size: 0.74rem; color: var(--muted); display: none; }
-    .cat-from { margin-top: 8px; font-size: 0.78rem; display:none; color: var(--ink); }
+    .cat-count { font-size: 0.74rem; color: var(--muted); }
+    .cat-from { margin-top: 8px; font-size: 0.78rem; color: var(--ink); }
     .cat-from b { color: var(--accent); }
 
     /* ---------- Pied de page ---------- */
@@ -592,10 +587,11 @@
   <!-- Bandeau défilant -->
   <div class="ribbon" aria-hidden="true">
     <div class="ribbon-track">
-      <span><b>−50%</span>
+      <span><b>−50%</b> Ouverture — toutes les prestations</span>
+      <span>Valable <b>24 h</b> seulement</span>
       <span>Coiffure · Mariée · Maquillage · Soins</span>
-      <span><b>−50%</span>
-
+      <span><b>−50%</b> Ouverture — toutes les prestations</span>
+      <span>Valable <b>24 h</b> seulement</span>
       <span>Coiffure · Mariée · Maquillage · Soins</span>
     </div>
   </div>
@@ -604,7 +600,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <img class="brand-mark" src="logo.jpg" alt="Maria Salon de Coiffure" />
+        <span class="brand-mark">M</span>
         <span>
           <span class="brand-title">Maria</span><br />
           <span class="brand-sub">Salon de Coiffure</span>
@@ -627,10 +623,19 @@
           <div class="pb-left">
             <span class="pb-50">−50<span class="pct">%</span></span>
             <div class="pb-txt">
-              <strong>Offre d'ouverture</strong>
+              <strong>Offre d'ouverture </strong>
               <span class="pb-sub">
                 <span class="promo-live"><span class="dot"></span> En cours</span>
+                <span></span>
               </span>
+            </div>
+          </div>
+          <div class="pb-time">
+            <span class="pb-label"></span>
+            <div class="clock" id="clock">
+              <span class="unit" id="u-h"></span>
+              <span class="unit" id="u-m"></span>
+              <span class="unit" id="u-s"></span>
             </div>
           </div>
         </div>
@@ -653,306 +658,4 @@
       </div>
 
       <div id="priceWrap"></div>
-      <div id="emptyState" class="empty-state">Aucune prestation ne correspond à votre recherche.</div>
-
-    </div>
-  </main>
-
-  <!-- Prestations par type -->
-  <section class="cats">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" style="margin-bottom:8px;">Par type</span>
-          <h2>Choisissez</h2>
-        </div>
-        <p class="sub">Cliquez sur une carte pour afficher directement les tarifs correspondants ci-dessus.</p>
-      </div>
-      <div class="cat-grid" id="catGrid"></div>
-    </div>
-  </section>
-
-  <!-- Pied de page -->
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <div class="footer-title">MARIA — Salon de Coiffure</div>
-        <div class="footer-slogan">« Votre beauté, notre priorité »</div>
-        <ul class="footer-list">
-          <li><strong>Adresse :</strong> N° 1 Avenue Loango, Quartier Kasa-Vubu, Commune de Bandalungwa</li>
-          <li><strong>Téléphone :</strong> <a href="tel:+243991157648">+243 991 157 648</a></li>
-          <li><strong>Devise :</strong> Tarifs exprimés en Dollars Américains ($)</li>
-        </ul>
-      </div>
-      <div class="footer-cta">
-        <a href="https://wa.me/243991157648?text=Bonjour%20Maria%20Salon%20de%20Coiffure%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous sur WhatsApp</a>
-        <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
-        <p class="footer-note">Offre d'ouverture −50 % valable 24 heures. Tarifs ensuite susceptibles d'ajustement selon prestations complémentaires effectuées sur place.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    /* ---------- Données ---------- */
-    const LOGO = "logo.jpg";
-
-    const IMG = {
-      "Coiffure femme": LOGO,
-      "Coiffure mariée": LOGO,
-      "Maquillage": "f8b3ea72e5e240ef8481165a7b8285c1.jpg",
-      "Maquillage mariée": LOGO,
-      "Coiffure homme": LOGO,
-      "Soins": LOGO
-    };
-
-    const CATEGORIES = ["Coiffure femme", "Coiffure mariée", "Maquillage", "Maquillage mariée", "Coiffure homme", "Soins"];
-
-    const SERVICES = [
-      { category: "Coiffure femme", name: "Pose perruque", price: 20, note: "" },
-      { category: "Coiffure femme", name: "Pose Catalina", price: 15, note: "" },
-      { category: "Coiffure femme", name: "Tissage", price: 15, note: "" },
-      { category: "Coiffure femme", name: "Chignon Lace", price: 20, note: "" },
-      { category: "Coiffure femme", name: "Chignon simple", price: 10, note: "" },
-      { category: "Coiffure femme", name: "Bouclage", price: 10, note: "" },
-      { category: "Coiffure femme", name: "Lissage", price: 10, note: "" },
-      { category: "Coiffure femme", name: "Lavage cheveux", price: 5, note: "" },
-      { category: "Coiffure femme", name: "Twists", price: 25, note: "" },
-      { category: "Coiffure femme", name: "Nettoyage perruque", price: 10, note: "" },
-      { category: "Coiffure femme", name: "Mèche écaille", price: 25, note: "" },
-      { category: "Coiffure femme", name: "Mèche simple", price: 20, note: "" },
-      { category: "Coiffure femme", name: "Défrisage avec produit", price: 15, note: "" },
-      { category: "Coiffure femme", name: "Écaille", price: 20, note: "" },
-      { category: "Coiffure femme", name: "Tresse avec mèche", price: 25, note: "" },
-      { category: "Coiffure femme", name: "Locs tige", price: 2, note: "" },
-      { category: "Coiffure femme", name: "Retouche locs", price: 30, note: "" },
-      { category: "Coiffure femme", name: "Création locs cheveux naturels", price: 120, note: "" },
-
-      { category: "Coiffure mariée", name: "Coiffure civile", price: 70, note: "" },
-      { category: "Coiffure mariée", name: "Coiffure religieuse", price: 75, note: "+ 10 $ retouche soirée" },
-      { category: "Coiffure mariée", name: "Coiffure mariée", price: 70, note: "" },
-
-      { category: "Maquillage", name: "Jour", price: 15, note: "" },
-      { category: "Maquillage", name: "Soirée", price: 20, note: "" },
-      { category: "Maquillage", name: "Microshading", price: 25, note: "" },
-
-      { category: "Maquillage mariée", name: "Maquillage civil", price: 60, note: "" },
-      { category: "Maquillage mariée", name: "Maquillage religieux", price: 65, note: "" },
-      { category: "Maquillage mariée", name: "Maquillage mariée", price: 60, note: "+ retouche" },
-
-      { category: "Coiffure homme", name: "Coupe homme", price: 4, note: "" },
-
-      { category: "Soins", name: "Manucure", price: 10, note: "" },
-      { category: "Soins", name: "Pédicure", price: 10, note: "" },
-      { category: "Soins", name: "Extension cils", price: 6, note: "" }
-    ];
-
-    /* ---------- Utilitaires ---------- */
-    const money = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, "")) + " $";
-    const promo = (n) => n / 2;
-
-    function normalizeText(str) {
-      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
-
-    /* ---------- Compte à rebours 24 h ---------- */
-    const PROMO_KEY = "maria_promo_deadline_v2";
-    const PROMO_MS = 24 * 60 * 60 * 1000;
-
-    function getDeadline() {
-      let d = parseInt(localStorage.getItem(PROMO_KEY) || "0", 10);
-      const now = Date.now();
-      if (!d || d - now <= 0) {
-        d = now + PROMO_MS;
-        localStorage.setItem(PROMO_KEY, String(d));
-      }
-      return d;
-    }
-
-    const deadline = getDeadline();
-    const elH = document.getElementById("cd-h");
-    const elM = document.getElementById("cd-m");
-    const elS = document.getElementById("cd-s");
-    const elBar = document.getElementById("cd-bar");
-    const unitS = document.getElementById("u-s");
-    const pad = (n) => String(n).padStart(2, "0");
-
-    function tick() {
-      const left = Math.max(0, deadline - Date.now());
-      const totalSec = Math.floor(left / 1000);
-      const h = Math.floor(totalSec / 3600);
-      const m = Math.floor((totalSec % 3600) / 60);
-      const s = totalSec % 60;
-
-      elH.textContent = pad(h);
-      elM.textContent = pad(m);
-      elS.textContent = pad(s);
-
-      elBar.style.width = Math.max(0, Math.min(100, (left / PROMO_MS) * 100)) + "%";
-
-      unitS.classList.remove("tick");
-      void unitS.offsetWidth;
-      unitS.classList.add("tick");
-    }
-
-    tick();
-    setInterval(tick, 1000);
-
-    /* ---------- Rendu des catégories (visuels) ---------- */
-    const catGrid = document.getElementById("catGrid");
-
-    CATEGORIES.forEach((cat) => {
-      const items = SERVICES.filter((s) => s.category === cat);
-      const from = Math.min(...items.map((i) => promo(i.price)));
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "cat-card reveal";
-      card.dataset.cat = cat;
-      card.innerHTML = `
-        <span class="cat-thumb">
-          <img src="${IMG[cat]}" alt="${cat}" loading="lazy" />
-          <span class="mini-50">−50%</span>
-        </span>
-        <span class="cat-body">
-          <span class="cat-name">${cat}</span>
-          <span class="cat-count">${items.length} prestation${items.length > 1 ? "s" : ""}</span>
-          <span class="cat-from">dès <b>${money(from)}</b></span>
-        </span>
-      `;
-      catGrid.appendChild(card);
-    });
-
-    /* ---------- Rendu des tarifs ---------- */
-    const tabsBox = document.getElementById("categoryTabs");
-    const searchInput = document.getElementById("searchInput");
-    const priceWrap = document.getElementById("priceWrap");
-    const emptyState = document.getElementById("emptyState");
-
-    let activeCategory = "all";
-    let searchQuery = "";
-
-    function renderTabs() {
-      const total = SERVICES.length;
-      const defs = [{ key: "all", label: `Tous (${total})` }]
-        .concat(CATEGORIES.map((c) => ({ key: c, label: c })));
-      tabsBox.innerHTML = "";
-      defs.forEach((d) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "tab-btn" + (d.key === activeCategory ? " active" : "");
-        b.dataset.cat = d.key;
-        b.textContent = d.label;
-        tabsBox.appendChild(b);
-      });
-    }
-
-    function rowHTML(item, index) {
-      const note = item.note ? `<span class="pr-note">${item.note}</span>` : "";
-      return `
-        <li class="price-row" style="animation-delay:${index * 28}ms">
-          <div class="pr-main">
-            <span class="pr-name">${item.name}</span>${note}
-          </div>
-          <div class="pr-price">
-            <span class="pr-old">${money(item.price)}</span>
-            <span class="pr-new">${money(promo(item.price))}</span>
-          </div>
-        </li>
-      `;
-    }
-
-    function renderPrices() {
-      const q = normalizeText(searchQuery.trim());
-      priceWrap.innerHTML = "";
-      let visibleCount = 0;
-
-      CATEGORIES.forEach((cat) => {
-        if (activeCategory !== "all" && activeCategory !== cat) return;
-
-        const items = SERVICES.filter((s) => {
-          if (s.category !== cat) return false;
-          if (!q) return true;
-          return (
-            normalizeText(s.name).includes(q) ||
-            normalizeText(s.category).includes(q) ||
-            normalizeText(s.note).includes(q)
-          );
-        });
-
-        if (items.length === 0) return;
-        visibleCount += items.length;
-
-        const block = document.createElement("section");
-        block.className = "cat-block";
-        block.dataset.cat = cat;
-        block.innerHTML = `
-          <header class="cat-block-head">
-            <img src="${LOGO}" alt="Maria Salon de Coiffure" loading="lazy" />
-            <div class="h-text">
-              <h3>${cat}</h3>
-              <div class="h-sub">${items.length} prestation${items.length > 1 ? "s" : ""}</div>
-            </div>
-            <span class="badge-50">−50%</span>
-          </header>
-          <ul class="price-list">
-            ${items.map(rowHTML).join("")}
-          </ul>
-        `;
-        priceWrap.appendChild(block);
-      });
-
-      emptyState.style.display = visibleCount === 0 ? "block" : "none";
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderTabs();
-      renderPrices();
-    }
-
-    /* ---------- Interactions ---------- */
-    tabsBox.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      setCategory(btn.dataset.cat);
-    });
-
-    catGrid.addEventListener("click", (e) => {
-      const card = e.target.closest(".cat-card");
-      if (!card) return;
-      setCategory(card.dataset.cat);
-      document.querySelector(".pricing").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderPrices();
-    });
-
-    /* ---------- Apparition au défilement ---------- */
-    let observer;
-    function observeReveals() {
-      const els = document.querySelectorAll(".reveal:not(.in)");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach((el) => el.classList.add("in"));
-        return;
-      }
-      if (!observer) {
-        observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-      }
-      els.forEach((el) => observer.observe(el));
-    }
-
-    /* ---------- Init ---------- */
-    renderTabs();
-    renderPrices();
-    observeReveals();
-  </script>
-</body>
-</html>
+      <div id="emptyS
